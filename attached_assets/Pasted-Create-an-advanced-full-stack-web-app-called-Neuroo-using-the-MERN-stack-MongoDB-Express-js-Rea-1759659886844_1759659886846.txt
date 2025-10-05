@@ -1,0 +1,126 @@
+Create an advanced full-stack web app called “Neuroo” using the MERN stack (MongoDB, Express.js, React.js, Node.js) + Python microservice for AI matchmaking and idea categorization. Do not use TypeScript.
+
+🌍 Overview
+
+Neuroo is a “People-to-Startup” platform where anyone can share an idea and instantly connect with founders, techies, and investors to bring it to life.
+
+The platform must have three distinct user experiences:
+
+Common Users (Citizens): Submit ideas via text, voice, or short video.
+
+Techies/Founders: Discover ideas worth building, collaborate, and contribute.
+
+Investors/Funders: Explore verified, promising ideas and fund projects early.
+
+⚙️ Tech Stack
+
+Frontend: React.js (with TailwindCSS, Framer Motion for animations)
+
+Backend: Node.js + Express.js (RESTful APIs)
+
+Database: MongoDB (via Mongoose)
+
+AI Microservice (Python): Flask or FastAPI for NLP-based idea analysis & matchmaking
+
+File uploads: Cloudinary (for video, voice, and images)
+
+Authentication: JWT (login/signup with Google OAuth optional)
+
+Hosting-ready: Include environment variables via .env file
+
+🤖 AI/NLP Microservice
+
+In /ai-service/ folder, create a Python (Flask/FastAPI) service that:
+
+Analyzes submitted idea text (and extracts keywords using spaCy or transformers)
+
+Categorizes ideas by theme (e.g., environment, tech, civic, education)
+
+Ranks ideas by potential & impact (basic scoring logic)
+
+Suggests matching founders, techies, and investors using embeddings or similarity metrics
+
+The Node backend should communicate with this Python service at http://localhost:8001/analyze.
+
+🧩 Core Features
+
+For Common Users:
+
+Easy idea submission (text, voice, or short video)
+
+Option to mark idea public or private
+
+Dashboard showing idea status, feedback, and collaborators
+
+For Techies/Founders:
+
+Feed of trending and high-impact ideas
+
+Collaboration requests and chat system
+
+Option to join a project and earn equity/reward
+
+For Investors:
+
+Curated list of top-rated or AI-recommended projects
+
+Analytics dashboard showing traction, collaboration count, and impact
+
+🔒 Security & Transparency
+
+Encrypt user data (bcrypt + JWT)
+
+Include NDA agreement templates before sharing private ideas
+
+Prepare structure for Web3 integration (future-ready for blockchain-based equity)
+
+💾 Project Structure
+neuroo/
+├── client/                # React frontend
+│   ├── src/
+│   │   ├── pages/ (Home, Dashboard, Explore, SubmitIdea, Profile)
+│   │   ├── components/ (Navbar, Footer, IdeaCard, MatchCard, ChatBox)
+│   │   └── context/ (AuthContext.js, IdeaContext.js)
+├── server/                # Node.js backend
+│   ├── routes/ (ideaRoutes.js, userRoutes.js, matchRoutes.js)
+│   ├── models/ (User.js, Idea.js, Match.js)
+│   ├── controllers/
+│   ├── middleware/
+│   └── app.js
+├── ai-service/            # Python AI/NLP microservice
+│   └── app.py
+├── .env
+├── package.json
+└── README.md
+
+🌐 Environment Variables Example
+MONGO_URI=mongodb://localhost:27017/neuroo
+JWT_SECRET=supersecretkey
+NLP_URL=http://localhost:8001/analyze
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
+🚀 Advanced Functionalities
+
+AI Idea Feed (auto-ranked)
+
+Real-time chat using Socket.IO
+
+Collaboration space (shared notes, file uploads)
+
+Admin panel for moderation
+
+Analytics dashboard (charts for idea traction, execution speed)
+
+📈 Future Add-ons
+
+Web3 token reward system
+
+Blockchain-based equity smart contracts
+
+Mobile PWA version for wider access
+
+Multilingual support using i18next
+
+Goal: Deliver a polished, scalable, and production-ready full-stack platform combining MERN + Python AI to make Neuroo the world’s first “People-to-Startup” ecosystem.
